@@ -9,6 +9,14 @@
 
 两者使用同一套 DeepSeek 配置，可通过设置页的「导出 / 导入」互相同步。
 
+## 下载
+
+- **最新版发布页**：[GitHub Releases](https://github.com/Tom-050328/deepseek-translator/releases/latest)
+- **Windows 免安装包**：[DeepSeekTranslator-win64.zip](https://github.com/Tom-050328/deepseek-translator/releases/latest/download/DeepSeekTranslator-win64.zip)（含 EXE、浏览器扩展和使用说明）
+- **单独 EXE**：[DeepSeekTranslator.exe](https://github.com/Tom-050328/deepseek-translator/releases/latest/download/DeepSeekTranslator.exe)
+
+Windows EXE 未签名，SmartScreen 提示时选择「更多信息 → 仍要运行」。浏览器扩展的安装方式见下方「浏览器扩展」。
+
 桌面版主界面：
 
 ![桌面版主界面](docs/desktop-main.png)
@@ -29,7 +37,7 @@
 
 - **选中即译**：在任意软件里选中文字，按 `Ctrl + Alt + T`，浮窗流式显示译文。
 - **剪贴板翻译**：`Ctrl + Alt + C` 翻译剪贴板内容。
-- **托盘常驻**：关闭主窗口不退出；`Ctrl + Alt + D` 随时打开主窗口。
+- **托盘常驻**：点标题栏 X 退出；点最小化保留在任务栏；`Ctrl + Alt + D` 随时打开主窗口。
 - **主窗口翻译**：粘贴长文本，`Ctrl + Enter` 翻译，可复制结果。
 - **小体积**：.NET Framework WinForms，单文件约 0.5 MB，不包含 Electron/Chromium。
 - **可携带**：默认把 `settings.ini` 放在 EXE 同目录（绿色便携）；目录不可写时自动回退到 `%APPDATA%` / `%LOCALAPPDATA%`。<br>日志写在配置目录旁的 `logs\app.log`。
