@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "深译 · DeepSeek 沉浸式翻译",
+  "short_name": "深译",
+  "version": "1.0.0",
+  "description": "用 DeepSeek 一键对照翻译网页、划词与输入框。支持自定义 API、术语表、流式输出与本地缓存。",
+  "minimum_chrome_version": "109",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "深译 · DeepSeek 翻译",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/utils.js",
+        "src/shared/markers.js",
+        "src/shared/batcher.js",
+        "src/content/segmenter.js",
+        "src/content/renderer.js",
+        "src/content/ui.js",
+        "src/content/content.js"
+      ],
+      "css": ["src/content/translate.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "permissions": ["storage", "contextMenus", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "commands": {
+    "toggle-translate": {
+      "suggested_key": { "default": "Alt+A" },
+      "description": "翻译 / 恢复当前页面"
+    },
+    "translate-selection": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "翻译选中文本或输入框内容"
+    },
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+T" },
+      "description": "打开深译面板"
+    }
+  }
+}

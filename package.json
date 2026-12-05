@@ -1,0 +1,20 @@
+{
+  "name": "deepseek-immersive-translate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "深译：由 DeepSeek 驱动的 Chrome/Edge 沉浸式网页翻译扩展（双语对照、划词、输入框、术语表、本地缓存）。",
+  "license": "MIT",
+  "scripts": {
+    "check": "node tools/check.js",
+    "test": "node tests/run.js",
+    "test:dom": "node tests/dom/run.js",
+    "test:desktop": "node tests/desktop/run.js",
+    "test:desktop:gui": "node tests/desktop/gui-test.js",
+    "test:all": "node tests/run.js && node tests/dom/run.js && node tests/desktop/run.js && node tests/desktop/gui-test.js",
+    "build:desktop": "powershell -NoProfile -ExecutionPolicy Bypass -File desktop/build.ps1"
+  },
+  "keywords": ["chrome-extension", "translation", "deepseek", "immersive-translate"],
+  "engines": {
+    "node": ">=18"
+  }
+}

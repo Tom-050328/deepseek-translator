@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>深译 · 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">译</div>
+        <div>
+          <h1>深译 <span class="ver">DeepSeek 沉浸式翻译</span></h1>
+          <p>用 DeepSeek 翻译网页、划词与输入框</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="saveStatus" class="save-status" data-state="saved">已保存</span>
+        <button id="shortcutsBtn" class="ghost" type="button">快捷键</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card" id="api">
+      <div class="section-head">
+        <div>
+          <h2>接口与模型</h2>
+          <p>默认使用 DeepSeek 官方接口；也支持任何 OpenAI 兼容的 <code>/chat/completions</code> 服务。</p>
+        </div>
+        <button id="testConnection" class="secondary" type="button">测试连接</button>
+      </div>
+      <div class="test-result" id="testResult" hidden></div>
+
+      <div class="grid">
+        <label class="field">
+          <span>服务商</span>
+          <select id="provider"></select>
+          <small id="providerNote">官方接口，注册后创建 API Key</small>
+        </label>
+
+        <label class="field">
+          <span>Base URL</span>
+          <input id="baseUrl" type="url" spellcheck="false" placeholder="https://api.deepseek.com" />
+          <small>可填到 <code>/v1</code> 或 <code>/chat/completions</code> 之前。</small>
+        </label>
+
+        <label class="field">
+          <span>模型</span>
+          <input id="model" type="text" list="modelSuggestions" spellcheck="false" placeholder="deepseek-chat" />
+          <datalist id="modelSuggestions">
+            <option value="deepseek-chat"></option>
+            <option value="deepseek-reasoner"></option>
+            <option value="deepseek-ai/DeepSeek-V3"></option>
+            <option value="deepseek-r1:7b"></option>
+          </datalist>
+          <small>批量网页翻译推荐 <code>deepseek-chat</code>（快、便宜）。</small>
+        </label>
+
+        <label class="field">
+          <span>API Key</span>
+          <div class="key-row">
+            <input id="apiKey" type="password" spellcheck="false" autocomplete="off" placeholder="sk-…" />
+            <button id="toggleKey" class="ghost small" type="button">显示</button>
+          </div>
+          <small>仅保存在本机浏览器存储中，不会发送到除你配置的接口以外的任何地方。</small>
+        </label>
+      </div>
+
+      <details class="advanced">
+        <summary>高级参数</summary>
+        <div class="grid three">
+          <label class="field">
+            <span>温度 <output id="temperatureValue">0.20</output></span>
+            <input id="temperature" type="range" min="0" max="1.5" step="0.05" />
+            <small>越低越稳定，翻译建议 0～0.3。</small>
+          </label>
+          <label class="field">
+            <span>最大输出 tokens</span>
+            <input id="maxTokens" type="number" min="256" max="8192" step="256" />
+            <small>长文会自动提高，普通页面保持 4096 即可。</small>
+          </label>
+          <label class="field">
+            <span>超时（秒）</span>
+            <input id="timeout" type="number" min="10" max="300" step="5" />
+            <small>网络较慢时可调大。</small>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="translation">
+      <div class="section-head">
+        <div>
+          <h2>翻译偏好</h2>
+          <p>这些设置会即时应用到下一次翻译。</p>
+        </div>
+      </div>
+      <div class="grid">
+        <label class="field">
+          <span>目标语言</span>
+          <select id="targetLang"></select>
+          <small>网页、划词与输入框翻译都使用这个语言。</small>
+        </label>
+        <label class="field">
+          <span>译文样式</span>
+          <select id="translationStyle">
+            <option value="accent">默认（左侧强调线）</option>
+            <option value="plain">简洁（无装饰）</option>
+          </select>
+          <small>译文会继承原文的字号与字重。</small>
+        </label>
+
+        <div class="field full">
+          <span>译文显示方式</span>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="displayMode" value="below" />
+              <span class="radio-title">双语 · 译文在下</span>
+              <span class="radio-desc">保留原文，译文紧跟其后，适合阅读</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="displayMode" value="above" />
+              <span class="radio-title">双语 · 译文在上</span>
+              <span class="radio-desc">译文优先显示，原文作为对照</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="displayMode" value="replace" />
+              <span class="radio-title">仅译文</span>
+              <span class="radio-desc">隐藏原文，按钮与表格保留双语以免破坏布局</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <details class="advanced" open>
+        <summary>性能与请求</summary>
+        <div class="grid three">
+          <label class="field">
+            <span>并发请求数 <output id="concurrencyValue">2</output></span>
+            <input id="concurrency" type="range" min="1" max="4" step="1" />
+            <small>同时翻译几个批次，过高可能触发限流。</small>
+          </label>
+          <label class="field">
+            <span>每批字符上限 <output id="batchCharValue">2800</output></span>
+            <input id="batchCharLimit" type="range" min="500" max="6000" step="100" />
+            <small>越小越稳，越大越快。</small>
+          </label>
+          <label class="field">
+            <span>每批段落上限 <output id="batchMaxValue">12</output></span>
+            <input id="batchMaxItems" type="range" min="1" max="30" step="1" />
+            <small>模型偶尔漏段时可适当调小。</small>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="prompt">
+      <div class="section-head">
+        <div>
+          <h2>术语表与提示词</h2>
+          <p>让专有名词保持一致，或自定义翻译风格。</p>
+        </div>
+      </div>
+      <div class="grid">
+        <label class="field full">
+          <span>术语表</span>
+          <textarea id="glossary" rows="5" spellcheck="false" placeholder="例如：&#10;API => 接口&#10;token => 令牌&#10;DeepSeek = 深度求索"></textarea>
+          <small>每行一条，支持 <code>=</code>、<code>=&gt;</code>、Tab 或中文冒号分隔；最多 100 条。</small>
+        </label>
+        <label class="field full">
+          <span>自定义系统提示词（可选）</span>
+          <textarea id="systemPrompt" rows="4" spellcheck="false" placeholder="留空使用内置提示词。可在这里指定语气、风格或领域背景。"></textarea>
+          <small>清空即恢复默认。提示词只影响翻译风格，不会发送给网页。</small>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" id="interaction">
+      <div class="section-head">
+        <div>
+          <h2>划词与输入框</h2>
+          <p>选中文字后出现「译」按钮；输入框里连按三次空格也可翻译。</p>
+        </div>
+      </div>
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span>
+            <strong>划词翻译按钮</strong>
+            <small>选中文字后显示悬浮「译」按钮</small>
+          </span>
+          <input id="selectionToolbar" type="checkbox" class="switch" />
+        </label>
+        <label class="toggle-row">
+          <span>
+            <strong>输入框翻译</strong>
+            <small>在输入框中连按三次空格，或按 Alt + S</small>
+          </span>
+          <input id="inputTranslation" type="checkbox" class="switch" />
+        </label>
+      </div>
+      <div class="shortcut-box">
+        <div><kbd>Alt</kbd> + <kbd>A</kbd><span>翻译 / 恢复当前页面</span></div>
+        <div><kbd>Alt</kbd> + <kbd>S</kbd><span>翻译选中文本或输入框内容</span></div>
+        <div><kbd>Alt</kbd> + <kbd>T</kbd><span>打开弹窗</span></div>
+        <button id="shortcutsBtn2" class="link" type="button">修改快捷键</button>
+      </div>
+    </section>
+
+    <section class="card" id="sites">
+      <div class="section-head">
+        <div>
+          <h2>网站规则</h2>
+          <p>按域名控制自动翻译。每行一条，例如 <code>example.com</code>、<code>*.wikipedia.org</code>。</p>
+        </div>
+      </div>
+      <div class="grid">
+        <label class="field">
+          <span>自动翻译这些网站</span>
+          <textarea id="autoTranslateSites" rows="4" spellcheck="false" placeholder="example.com&#10;*.medium.com&#10;news.ycombinator.com/item*"></textarea>
+          <small>留空表示不自动翻译任何网站。</small>
+        </label>
+        <label class="field">
+          <span>在这些网站禁用自动翻译</span>
+          <textarea id="excludeSites" rows="4" spellcheck="false" placeholder="mail.google.com&#10;*.bank.com"></textarea>
+          <small>手动翻译仍然可用。</small>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" id="data">
+      <div class="section-head">
+        <div>
+          <h2>缓存与数据</h2>
+          <p>相同原文会直接复用缓存译文，节省 API 费用。</p>
+        </div>
+      </div>
+      <div class="data-grid">
+        <div class="data-item">
+          <span class="data-label">翻译缓存</span>
+          <span id="cacheInfo" class="data-value">统计中…</span>
+          <button id="clearCache" class="ghost small" type="button">清空缓存</button>
+        </div>
+        <div class="data-item">
+          <span class="data-label">累计用量</span>
+          <span id="usageInfo" class="data-value">统计中…</span>
+          <span class="spacer"></span>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="exportSettings" class="secondary" type="button">导出设置</button>
+        <button id="importSettings" class="secondary" type="button">导入设置</button>
+        <label class="checkbox-inline"><input id="includeKey" type="checkbox" /> 导出时包含 API Key</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+        <span class="spacer"></span>
+        <button id="resetSettings" class="danger" type="button">恢复默认设置</button>
+      </div>
+      <p class="privacy">隐私说明：API Key 与译文缓存只保存在本机 <code>chrome.storage.local</code>；翻译时仅把待翻译文本（以及页面标题/域名作为上下文）发送给你配置的接口。扩展不含任何统计或远程代码。</p>
+    </section>
+
+    <footer class="page-foot">
+      <span>深译 · DeepSeek 沉浸式翻译</span>
+      <span>v1.0.0 · 本地运行 · 无追踪</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

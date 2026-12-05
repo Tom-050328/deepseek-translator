@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>深译 · DeepSeek 翻译</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">译</div>
+        <div class="brand-text">
+          <h1>深译</h1>
+          <p>DeepSeek 沉浸式翻译</p>
+        </div>
+      </div>
+      <button id="openOptions" class="icon-btn" type="button" title="设置" aria-label="设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.08A1.7 1.7 0 0 0 10.1 3.04V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div id="configBanner" class="banner" hidden>
+      <span class="dot warn"></span>
+      <span id="configBannerText">尚未配置 API Key</span>
+      <button id="bannerAction" class="banner-action" type="button">去配置</button>
+    </div>
+
+    <section class="card page-card">
+      <div class="page-row">
+        <div class="page-meta">
+          <div id="pageTitle" class="page-title">当前页面</div>
+          <div id="pageHost" class="page-host"></div>
+        </div>
+        <button id="togglePage" class="primary" type="button">翻译此页</button>
+      </div>
+      <div id="pageProgress" class="progress" hidden><i></i></div>
+      <div class="page-status-row">
+        <span id="pageStatus" class="page-status">尚未翻译</span>
+        <button id="restorePage" class="link" type="button" hidden>恢复原文</button>
+      </div>
+      <div class="settings-row">
+        <label class="field">
+          <span>目标语言</span>
+          <select id="targetLang"></select>
+        </label>
+        <div class="field mode-field">
+          <span>译文显示</span>
+          <div class="segmented" id="modeSwitch" role="group" aria-label="译文显示方式">
+            <button type="button" data-mode="below">译文在下</button>
+            <button type="button" data-mode="above">译文在上</button>
+            <button type="button" data-mode="replace">仅译文</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card quick">
+      <div class="section-head">
+        <h2>文本翻译</h2>
+        <span id="charCount" class="muted">0 / 8000</span>
+      </div>
+      <textarea id="quickInput" rows="3" maxlength="8000" placeholder="输入或粘贴文本，Ctrl + Enter 翻译…"></textarea>
+      <div class="quick-bar">
+        <button id="translateText" class="primary small" type="button">翻译</button>
+        <button id="clearText" class="ghost" type="button">清空</button>
+        <span class="grow"></span>
+        <button id="copyText" class="ghost" type="button" hidden>复制译文</button>
+      </div>
+      <div id="quickOutput" class="output" hidden></div>
+      <div id="quickError" class="error" hidden></div>
+    </section>
+
+    <footer class="foot">
+      <span id="footerInfo" class="muted">DeepSeek</span>
+      <button id="openShortcuts" class="link" type="button">快捷键</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
